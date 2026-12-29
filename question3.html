@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    //Async,error,and Dom Events
+ <script>
+ function t() { 
+        try { 
+            return "try"; 
+        } finally { console.log("finally"); 
+    }
+ }
+console.log(t());
+Promise.reject("x")
+  .catch(e => { console.log("caught", e); return "ok"; })
+  .then(v => console.log(v));
+//Answer: finally / try / caught x / ok
+//Explanation:try prepares to return "try", but finally runs before the function exits, so finally prints first. Then console.log prints the returned value. The catch callback runs later as a microtask and prints caught x. Returning "ok" from catch resolves the chain, so then receives it.
+</script>
+</body>
+</html>

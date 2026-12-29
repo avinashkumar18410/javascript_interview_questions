@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        console.log(1);
+setTimeout(() => console.log(2), 0);
+Promise.resolve().then(() => console.log(3));
+console.log(4);
+//Answer: 1 / 4 / 3 / 2
+//Why: Synchronous lines run first, printing 1 and 4. The promise callback waits in the microtask queue, and the timer callback waits in the task queue. When the call stack is empty, the event loop runs all microtasks before the next timer, so 3 comes before 2.
+ </script>
+</body>
+</html>

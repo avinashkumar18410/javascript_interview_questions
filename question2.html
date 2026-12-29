@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+   <div id="p"><button id="c">Click</button></div>
+  const p = document.getElementById("p");
+  const c = document.getElementById("c");
+  p.addEventListener("click", () => console.log("parent"));
+  c.addEventListener("click", () => console.log("child"));
+
+  //Answer: child / parent
+//  Explanation: The click happens on the button, so its listener runs first. The event then bubbles up to the parent div, whose listener runs next. event.stopPropagation() in the child would stop this. Passing true as the third argument to the parent’s addEventListener makes it run first, in the capture phase.
+
+    </script>
+</body>
+</html>

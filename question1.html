@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+    async function t() { console.log("A"); await null; console.log("B"); }
+console.log("C");
+t();
+console.log("D");
+//Answer: C / A / D / B
+//Explanation: C prints first. Calling t() runs it synchronously up to the first await, printing A. await pauses t and returns control to the caller, which prints D. The rest of t then resumes as a microtask and prints B.
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        class A { show() { return "A"; } }
+class B extends A { show() { return super.show() + "B"; } }
+console.log(new B().show(), typeof A);
+//Answer: AB function
+//Why: B overrides show(). Inside it, super.show() calls the version in A, which returns "A", and then "B" is added. Classes are mainly a cleaner syntax over prototypes and constructor functions, so typeof A is "function".
+    </script>
+</body>
+</html>
